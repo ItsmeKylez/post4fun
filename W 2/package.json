@@ -1,0 +1,42 @@
+{
+  "name": "facebook-carousel-studio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "server": "node --disable-warning=ExperimentalWarning server/index.mjs",
+    "start": "node --disable-warning=ExperimentalWarning server/index.mjs",
+    "test:all": "npm run test:s3 && npm run test:media && npm run test:meta && npm run test:formatlab && npm run test:publish && npm run test:startup",
+    "test:publish": "node --disable-warning=ExperimentalWarning server/test-publish.mjs",
+    "test:startup": "node --disable-warning=ExperimentalWarning server/test-startup.mjs",
+    "check:deploy": "node scripts/check-deploy.mjs",
+    "check:env": "node scripts/check-deploy.mjs --env",
+    "test:s3": "node server/test-s3.mjs",
+    "test:meta": "node --disable-warning=ExperimentalWarning server/test-meta.mjs",
+    "test:formatlab": "node --disable-warning=ExperimentalWarning server/test-formatlab.mjs",
+    "test:media": "node --disable-warning=ExperimentalWarning server/test-media.mjs"
+  },
+  "dependencies": {
+    "framer-motion": "^14.14.0",
+    "lucide-react": "^1.85.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
